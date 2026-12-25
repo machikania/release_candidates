@@ -72,19 +72,19 @@ label HDRL
   REM 40
   fget &n,4
   if n!=40 then CERROR
-  REM widh must be less than 337
+  REM widh must be less than 321
   fget &n,4
-  if n<1 or 336<n then
+  if n<1 or 320<n then
     print
-    print "Maximum IMGWIDTH is 336";
+    print "Maximum IMGWIDTH is 320";
     goto CERROR
   endif
   IMGWIDTH=n
-  REM height must be less than 217
+  REM height must be less than 241
   fget &n,4
-  if n<1 or 216<n then
+  if n<1 or 240<n then
     print
-    print "Maximum height is 216";
+    print "Maximum height is 240";
     goto CERROR
   endif
   IMGHEIGHT=n
@@ -111,10 +111,10 @@ label HDRL
   r=(q>>16) and 255
   g=(q>>8) and 255
   b=q and 255
-  boxfill 0,0,335,215,p
+  boxfill 0,0,319,239,p
   gpalette 0,r,g,b
   usegraphic 3,2
-  boxfill 0,0,335,215,p
+  boxfill 0,0,319,239,p
   PAGE=2
 return
 
@@ -161,7 +161,7 @@ rem PLAY method must be called periodically
 rem When using 15 fps AVI file, this must be called in 15 Hz 
 
 method PLAY
-  if 336=IMGWIDTH then PLAY336
+  if 320=IMGWIDTH then PLAY320
   var n,b,i,s
   REM show the previously prepared image, first
   PAGE=3-PAGE
@@ -169,7 +169,7 @@ method PLAY
   REM Play WAVE if exists
   if WAVEBUFFER then gosub PLAYWV
   REM b: buffer address to start image
-  b=SYSTEM(105)+((215-IMGHEIGHT)>>1)*336+((336-IMGWIDTH)>>1)
+  b=SYSTEM(105)+((239-IMGHEIGHT)>>1)*320+((320-IMGWIDTH)>>1)
   REM "00db"
   file 1
   fget &n,4
@@ -182,7 +182,7 @@ method PLAY
     for i=1 to IMGHEIGHT
       REM get the image from file
       fget b,IMGWIDTH
-      b=b+336
+      b=b+320
       if 0<s then fseek fseek()+s
     next
   elseif 0x31786469=n then
@@ -200,7 +200,7 @@ method PLAY
 return 1
   
 
-label PLAY336
+label PLAY320
   var n,b,i
   REM show the previously prepared image, first
   PAGE=3-PAGE
@@ -208,7 +208,7 @@ label PLAY336
   REM Play WAVE if exists
   if WAVEBUFFER then gosub PLAYWV
   REM b: buffer address to start image
-  b=SYSTEM(105)+(215-IMGHEIGHT)/2*336
+  b=SYSTEM(105)+(239-IMGHEIGHT)/2*320
   REM "00db"
   file 1
   fget &n,4
